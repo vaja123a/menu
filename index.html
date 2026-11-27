@@ -99,6 +99,27 @@
   }
   a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* სათაურის ფოტო */
+  header {
+    background: linear-gradient(rgba(60,8,18,0.72), rgba(110,20,35,0.94)),
+      url("https://images.pexels.com/photos/18330964/pexels-photo-18330964.jpeg?auto=compress&cs=tinysrgb&w=1400") center / cover, var(--ghvino);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  }
+  header .zari, header .enebi button { text-shadow: none; }
+  /* ჩემი არჩევანი */
+  .raodenoba { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 16px 16px; background: var(--barati); }
+  .raodenoba button, .archevani button { font: inherit; cursor: pointer; border: 1px solid var(--ghvino); border-radius: 999px; background: transparent; color: var(--ghvino); min-height: 40px; min-width: 40px; padding: 4px 14px; }
+  .raodenoba .plusi, .archevani .daxurva { background: var(--ghvino); color: var(--barati); }
+  .raodenoba input { font: inherit; font-weight: 700; width: 72px; min-height: 40px; text-align: center; border: 1px solid var(--ghvino); border-radius: 10px; background: #fff; color: var(--teqsti); }
+  .zoli { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 3; width: min(448px, calc(100% - 24px)); display: flex; justify-content: space-between; gap: 12px; font: inherit; font-weight: 700; cursor: pointer; padding: 14px 22px; border: 0; border-radius: 999px; background: var(--oqro); color: var(--xe); box-shadow: 0 6px 20px rgba(0,0,0,0.55); }
+  body.archeulia main { padding-bottom: 110px; }
+  body.archeulia .zemot { bottom: 80px; }
+  dialog.archevani { cursor: auto; width: min(420px, 94vw); background: var(--barati); color: var(--teqsti); padding: 20px; }
+  .archevani h2 { color: var(--ghvino); margin: 0 0 12px; }
+  .archevani li { display: flex; justify-content: space-between; gap: 12px; list-style: none; padding: 8px 0; border-bottom: 1px dashed #b99a73; }
+  .archevani .jami { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; margin: 14px 0 6px; }
+  .archevani .minishneba { font-size: 0.8rem; margin-bottom: 14px; }
+  .archevani .gilakebi { display: flex; justify-content: space-between; gap: 10px; }
 </style>
 </head>
 <body id="top">
@@ -184,10 +205,10 @@
       <button type="button" class="foto"><img src="https://images.pexels.com/photos/15573643/pexels-photo-15573643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="" alt="ხინკალი (5 ცალი)" loading="lazy"></button>
       <div class="kerdzi">
         <div>
-          <h3 data-en="Khinkali (5 pcs)" data-ru="Хинкали (5 шт.)">ხინკალი (5 ცალი)</h3>
-          <p data-en="Beef and pork dumplings" data-ru="С говядиной и свининой">საქონლისა და ღორის ხორცით</p>
+          <h3 data-en="Khinkali" data-ru="Хинкали">ხინკალი</h3>
+          <p data-en="1 piece · beef and pork" data-ru="1 шт. · говядина и свинина">1 ცალი · საქონლისა და ღორის ხორცით</p>
         </div>
-        <span class="fasi">8 ₾</span>
+        <span class="fasi">1.60 ₾</span>
       </div>
     </article>
 
@@ -244,6 +265,19 @@
 
 <a class="zemot" href="#top" aria-label="↑">↑</a>
 
+<button type="button" class="zoli" hidden><span></span><span></span></button>
+
+<dialog class="archevani">
+  <h2></h2>
+  <ul></ul>
+  <div class="jami"><span></span><span></span></div>
+  <p class="minishneba"></p>
+  <div class="gilakebi">
+    <button type="button" class="gasuftaveba"></button>
+    <button type="button" class="daxurva"></button>
+  </div>
+</dialog>
+
 <script>
   // ფოტოს გადიდება და სათადარიგო სურათი
   var didi = document.getElementById('didi');
@@ -299,6 +333,65 @@
   window.addEventListener('scroll', monishvna, { passive: true });
   ena(shenaxuli);
   monishvna();
+
+  // ჩემი არჩევანი (შეკვეთას არსად აგზავნის, სტუმარი ოფიციანტს აჩვენებს)
+  var sityvebi = {
+    ka: { add: 'დამატება', mine: 'ჩემი არჩევანი', total: 'სულ', note: 'შეკვეთისთვის აჩვენეთ ოფიციანტს.', clear: 'გასუფთავება', close: 'დახურვა' },
+    en: { add: 'Add', mine: 'My selection', total: 'Total', note: 'Show this to your waiter to order.', clear: 'Clear', close: 'Close' },
+    ru: { add: 'Добавить', mine: 'Мой выбор', total: 'Итого', note: 'Покажите официанту, чтобы заказать.', clear: 'Очистить', close: 'Закрыть' }
+  };
+  var zoli = document.querySelector('.zoli');
+  var fanjara = document.querySelector('.archevani');
+  var kerdzebi = Array.prototype.map.call(document.querySelectorAll('.foto-barati'), function (barati) {
+    var k = { barati: barati, n: 0, fasi: parseFloat(barati.querySelector('.fasi').textContent.replace(',', '.')) };
+    var rigi = document.createElement('div');
+    rigi.className = 'raodenoba';
+    rigi.innerHTML = '<button type="button" class="minusi" aria-label="−">−</button><input type="number" min="0" max="999" inputmode="numeric"><button type="button" class="plusi"></button>';
+    barati.appendChild(rigi);
+    rigi.querySelector('.minusi').onclick = function () { if (k.n > 0) k.n--; axali(); };
+    rigi.querySelector('.plusi').onclick = function () { if (k.n < 999) k.n++; axali(); };
+    var veli = rigi.querySelector('input');
+    veli.oninput = function () { k.n = Math.min(999, Math.max(0, parseInt(veli.value, 10) || 0)); axali(veli); };
+    veli.onfocus = function () { veli.select(); };
+    veli.onblur = function () { axali(); };
+    return k;
+  });
+  function lari(x) { x = Math.round(x * 100) / 100; return (x % 1 ? x.toFixed(2) : x) + ' ₾'; }
+  function axali(wers) {
+    var s = sityvebi[document.documentElement.lang] || sityvebi.ka;
+    var raod = 0, jami = 0, sia = fanjara.querySelector('ul');
+    sia.textContent = '';
+    kerdzebi.forEach(function (k) {
+      var r = k.barati.querySelector('.raodenoba');
+      var veli = r.querySelector('input');
+      if (veli !== wers) veli.value = k.n;
+      veli.setAttribute('aria-label', k.barati.querySelector('h3').textContent);
+      r.querySelector('.plusi').textContent = '+';
+      r.querySelector('.plusi').setAttribute('aria-label', s.add);
+      if (!k.n) return;
+      raod += k.n; jami += k.n * k.fasi;
+      var li = document.createElement('li');
+      li.innerHTML = '<span></span><span></span>';
+      li.children[0].textContent = k.n + ' × ' + k.barati.querySelector('h3').textContent;
+      li.children[1].textContent = lari(k.n * k.fasi);
+      sia.appendChild(li);
+    });
+    zoli.hidden = raod === 0;
+    document.body.classList.toggle('archeulia', raod > 0);
+    zoli.children[0].textContent = '🧾 ' + s.mine + ' (' + raod + ')';
+    zoli.children[1].textContent = lari(jami);
+    fanjara.querySelector('h2').textContent = s.mine;
+    fanjara.querySelector('.jami').children[0].textContent = s.total;
+    fanjara.querySelector('.jami').children[1].textContent = lari(jami);
+    fanjara.querySelector('.minishneba').textContent = s.note;
+    fanjara.querySelector('.gasuftaveba').textContent = s.clear;
+    fanjara.querySelector('.daxurva').textContent = s.close;
+  }
+  zoli.onclick = function () { fanjara.showModal(); };
+  fanjara.querySelector('.daxurva').onclick = function () { fanjara.close(); };
+  fanjara.querySelector('.gasuftaveba').onclick = function () { kerdzebi.forEach(function (k) { k.n = 0; }); axali(); fanjara.close(); };
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { axali(); }); });
+  axali();
 </script>
 </body>
 </html>
