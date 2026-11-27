@@ -3,177 +3,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6e1423">
+<meta name="description" content="ვაჟას კაფე — მენიუ">
 <title>ვაჟას კაფე — მენიუ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%236e1423%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-size%3D%2236%22%20text-anchor%3D%22middle%22%20fill%3D%22%23d9a85b%22%20font-family%3D%22serif%22%3E%E1%83%95%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700&amp;family=Noto+Serif:wght@400;700&amp;display=swap">
 <style>
   /* ფერები: აქ შეცვლი მთელი გვერდის იერს */
   :root {
-    --xe: #2e1b12;       /* მუქი ხე (ფონი) */
-    --ghvino: #6e1423;   /* ღვინისფერი */
-    --barati: #f6ead5;   /* ბარათი */
+    --xe: #2e1b12;
+    --ghvino: #6e1423;
+    --barati: #f6ead5;
     --teqsti: #33200f;
     --oqro: #d9a85b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "Noto Serif Georgian", Georgia, serif;
+    font-family: "Noto Serif", "Noto Serif Georgian", Georgia, serif;
     background: var(--xe) repeating-linear-gradient(90deg,
       transparent 0 58px, rgba(0,0,0,0.28) 58px 60px, rgba(255,210,160,0.04) 60px 90px);
-    color: var(--teqsti);
-    line-height: 1.5;
+    color: var(--teqsti); line-height: 1.5;
   }
   header {
-    text-align: center; padding: 36px 16px 28px;
-    background: var(--ghvino); color: var(--barati);
+    text-align: center; padding: 16px 16px 28px; color: var(--barati);
+    background: radial-gradient(ellipse at top, #8d1d30, var(--ghvino) 70%);
     border-bottom: 4px double var(--oqro);
   }
-  h1 { color: var(--oqro); font-size: 2.1rem; }
-  nav {
-    position: sticky; top: 0; z-index: 2;
-    display: flex; gap: 6px; overflow-x: auto;
-    padding: 10px 8px; background: #1f110b;
+  .enebi { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+  .enebi button {
+    font: inherit; font-size: 0.85rem; min-width: 64px; min-height: 40px; cursor: pointer;
+    background: transparent; color: var(--barati);
+    border: 1px solid var(--oqro); border-radius: 999px;
   }
+  .enebi button[aria-pressed="true"] { background: var(--oqro); color: var(--xe); font-weight: 700; }
+  h1 { color: var(--oqro); font-size: 2.2rem; line-height: 1.25; }
+  .ornamenti { color: var(--oqro); font-size: 0.7rem; letter-spacing: 8px; margin: 6px 0; }
+  .kontaqti { margin-top: 12px; font-size: 0.9rem; }
+  .kontaqti a { color: var(--barati); }
+  .kontaqti .zari {
+    display: inline-block; margin-top: 12px; padding: 10px 24px;
+    background: var(--oqro); color: var(--xe); font-weight: 700;
+    border-radius: 999px; text-decoration: none;
+  }
+  nav { position: sticky; top: 0; z-index: 2; background: #1f110b; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+  nav div { display: flex; gap: 6px; overflow-x: auto; max-width: 480px; margin: 0 auto; padding: 10px 8px; }
   nav a {
-    flex: 1 0 auto; text-align: center; text-decoration: none;
+    flex: 1 0 auto; text-align: center; text-decoration: none; white-space: nowrap;
     color: var(--oqro); border: 1px solid var(--oqro);
-    border-radius: 999px; padding: 8px 6px; font-size: 0.78rem; white-space: nowrap;
+    border-radius: 999px; padding: 8px 6px; font-size: 0.78rem;
   }
-  nav a:active { background: var(--oqro); color: var(--xe); }
+  nav a.aqtiuri { background: var(--oqro); color: var(--xe); font-weight: 700; }
   main { max-width: 480px; margin: 0 auto; padding: 4px 16px 48px; }
-  section { scroll-margin-top: 64px; }
+  section { scroll-margin-top: 60px; }
   h2 { color: var(--oqro); text-align: center; font-size: 1.35rem; margin: 28px 0 14px; }
   h2::before, h2::after { content: " ❖ "; font-size: 0.8rem; }
   .kerdzi {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    background: var(--barati); border-radius: 10px;
-    border-left: 5px solid var(--ghvino);
-    padding: 14px 16px; margin-bottom: 10px;
+    background: var(--barati); border-radius: 10px; border-left: 5px solid var(--ghvino);
+    padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }
   .kerdzi h3 { font-size: 1rem; }
-  .kerdzi p { font-size: 0.85rem; opacity: 0.75; }
-  .fasi { font-weight: bold; color: var(--ghvino); white-space: nowrap; }
-  .foto-barati { background: var(--barati); border: 2px solid var(--oqro); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
-  .foto-barati img { display: block; width: 100%; aspect-ratio: 400 / 220; object-fit: cover; }
-  .foto-barati .kerdzi { margin: 0; border-radius: 0; border-left: 0; }
-  footer { text-align: center; margin-top: 32px; font-size: 0.875rem; color: var(--barati); }
-  .kontaqti { margin-top: 14px; font-size: 0.9rem; }
-  .kontaqti a {
-    display: inline-block; margin-top: 10px; padding: 10px 22px;
-    background: var(--oqro); color: var(--xe); font-weight: bold;
-    border-radius: 999px; text-decoration: none;
+  .kerdzi p { font-size: 0.85rem; color: #6a5440; }
+  .fasi { font-weight: 700; font-size: 1.05rem; color: var(--ghvino); white-space: nowrap; }
+  .foto-barati {
+    background: var(--barati); border: 2px solid var(--oqro); border-radius: 14px;
+    overflow: hidden; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.4);
   }
+  .foto-barati img { display: block; width: 100%; aspect-ratio: 400 / 220; object-fit: cover; }
+  .foto-barati .kerdzi { margin: 0; border-radius: 0; border-left: 0; box-shadow: none; }
+  footer { text-align: center; margin-top: 32px; font-size: 0.875rem; color: var(--barati); }
+  .zemot {
+    position: fixed; right: 16px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center; text-decoration: none;
+    background: var(--oqro); color: var(--xe); font-size: 1.3rem; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+  .zemot.chans { display: flex; }
+  [hidden] { display: none !important; }
+  .foto { display: block; width: 100%; border: 0; padding: 0; background: #e9d5b3; cursor: zoom-in; overflow: hidden; }
+  .foto-barati .foto img { aspect-ratio: 16 / 10; transition: transform 0.4s; }
+  .foto:hover img { transform: scale(1.04); }
+  .foto-barati { display: flex; flex-direction: column; }
+  .foto-barati .kerdzi { flex: 1; padding: 14px 16px 16px; }
+  .foto-barati h3 { font-size: 1.08rem; line-height: 1.35; }
+  .foto-barati .fasi { background: var(--ghvino); color: var(--barati); padding: 4px 12px; border-radius: 999px; font-size: 1rem; }
+  .shenishvna { font-size: 0.75rem; opacity: 0.75; margin-top: 10px; }
+  .shenishvna a { color: inherit; }
+  dialog { margin: auto; border: 2px solid var(--oqro); border-radius: 14px; padding: 0; background: var(--xe); max-width: 94vw; cursor: zoom-out; }
+  dialog img { display: block; max-width: 100%; max-height: 85vh; }
+  dialog::backdrop { background: rgba(0,0,0,0.85); }
+  @media (min-width: 760px) {
+    main { max-width: 860px; }
+    section { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    section h2 { grid-column: 1 / -1; }
+  }
+  a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
-    <h1>ვაჟას კაფე</h1>
-    <p>კეთილი იყოს თქვენი მობრძანება</p>
-    <div class="kontaqti">
-    <p>📍 ყაზახაშვილების მოედანი 21ნ</p>
-    <a href="tel:+995595222786">📞 595 22 27 86</a>
+  <div class="enebi">
+    <button type="button" data-lang="ka" aria-pressed="true">ქარ</button>
+    <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+    <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
+  </div>
+  <h1 data-en="Vazha&#39;s Cafe" data-ru="Кафе Важи">ვაჟას კაფე</h1>
+  <div class="ornamenti" aria-hidden="true">❖❖❖</div>
+  <p data-en="Welcome!" data-ru="Добро пожаловать!">კეთილი იყოს თქვენი მობრძანება</p>
+  <div class="kontaqti">
+    <p>📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=%E1%83%A7%E1%83%90%E1%83%96%E1%83%90%E1%83%AE%E1%83%90%E1%83%A8%E1%83%95%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%9D%E1%83%94%E1%83%93%E1%83%90%E1%83%9C%E1%83%98%2021%E1%83%9C%2C%20%E1%83%97%E1%83%94%E1%83%9A%E1%83%90%E1%83%95%E1%83%98" target="_blank" rel="noopener" data-en="21n Kazakhashvili Square" data-ru="площадь Казахашвили, 21н">ყაზახაშვილების მოედანი 21ნ</a></p>
+    <a class="zari" href="tel:+995595222786">📞 595 22 27 86</a>
   </div>
 </header>
 
 <nav>
-  <a href="#burgeri">ბურგერები</a>
-  <a href="#pica">პიცა</a>
-  <a href="#qartuli">ქართული</a>
-  <a href="#sasmeli">სასმელები</a>
+  <div>
+    <a href="#burgeri" data-en="Burgers" data-ru="Бургеры">ბურგერები</a>
+    <a href="#pica" data-en="Pizza" data-ru="Пицца">პიცა</a>
+    <a href="#qartuli" data-en="Georgian" data-ru="Грузинское">ქართული</a>
+    <a href="#sasmeli" data-en="Drinks" data-ru="Напитки">სასმელები</a>
+  </div>
 </nav>
 
 <main>
+  <!-- ტექსტის შეცვლისას შეცვალე სამივე: ქართული, data-en (ინგლისური), data-ru (რუსული) -->
 
-<!-- ერთი კერძი = ერთი ბლოკი. ახლის დასამატებლად დააკოპირე -->
+  <section id="burgeri">
+    <h2 data-en="Burgers" data-ru="Бургеры">ბურგერები</h2>
 
-<section id="burgeri">
-  <h2>ბურგერები</h2>
-
-  <div class="foto-barati">
-    <!-- ნამდვილი ფოტოსთვის: ჩადე burger.jpg ამ ფაილის გვერდით -->
-    <img src="burger.jpg" alt="ბურგერი"
-         onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2YzZTNjOCIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxOTYiIHJ4PSIxMzUiIHJ5PSIxMiIgZmlsbD0iIzAwMDAwMDIyIi8+PHBhdGggZD0iTTg1IDkwQzg1IDIwIDMxNSAyMCAzMTUgOTBRMzE1IDEwMCAzMDAgMTAwSDEwMFE4NSAxMDAgODUgOTBaIiBmaWxsPSIjZDk4YTJiIi8+PGVsbGlwc2UgY3g9IjE0MCIgY3k9IjU1IiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxNDAgNTUpIi8+PGVsbGlwc2UgY3g9IjE3NSIgY3k9IjQyIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxNzUgNDIpIi8+PGVsbGlwc2UgY3g9IjIxNSIgY3k9IjUwIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMTUgNTApIi8+PGVsbGlwc2UgY3g9IjI1MCIgY3k9IjYzIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyNTAgNjMpIi8+PGVsbGlwc2UgY3g9IjE5MCIgY3k9IjcwIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxOTAgNzApIi8+PGVsbGlwc2UgY3g9IjEzMCIgY3k9Ijc4IiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxMzAgNzgpIi8+PGVsbGlwc2UgY3g9IjIzMCIgY3k9IjgwIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMzAgODApIi8+PGVsbGlwc2UgY3g9IjI3MCIgY3k9IjgzIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyNzAgODMpIi8+PHBhdGggZD0iTTgwIDEwOHEyMC0xNCA0MCAwdDQwIDAgNDAgMCA0MCAwIDQwIDAgNDAgMHYxMEg4MFoiIGZpbGw9IiM1ZjllMzUiLz48cmVjdCB4PSI5MCIgeT0iMTE1IiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iI2Q4NDAyYyIvPjxwYXRoIGQ9Ik04OCAxMjdIMzEyTDI5MCAxNDAgMjcyIDEzMCAyMzUgMTUyIDIwNSAxMzBIODhaIiBmaWxsPSIjZjdjMzMxIi8+PHJlY3QgeD0iODYiIHk9IjEzNiIgd2lkdGg9IjIyOCIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjNmIzNTFjIi8+PHBhdGggZD0iTTkyIDE2NEgzMDhWMTcwUTMwOCAxOTIgMjg1IDE5MkgxMTVROTIgMTkyIDkyIDE3MFoiIGZpbGw9IiNkOThhMmIiLz48L3N2Zz4='">
-    <div class="kerdzi">
-      <div>
-        <h3>ბურგერი</h3>
-        <p>საქონლის ხორცი, ყველი, პომიდორი, სალათის ფურცელი</p>
+    <article class="foto-barati">
+      <!-- Burger: საკუთარი ფოტოსთვის src-ში ჩაწერე burger.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/2089717/pexels-photo-2089717.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2YzZTNjOCIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxOTYiIHJ4PSIxMzUiIHJ5PSIxMiIgZmlsbD0iIzAwMDAwMDIyIi8+PHBhdGggZD0iTTg1IDkwQzg1IDIwIDMxNSAyMCAzMTUgOTBRMzE1IDEwMCAzMDAgMTAwSDEwMFE4NSAxMDAgODUgOTBaIiBmaWxsPSIjZDk4YTJiIi8+PGVsbGlwc2UgY3g9IjE0MCIgY3k9IjU1IiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxNDAgNTUpIi8+PGVsbGlwc2UgY3g9IjE3NSIgY3k9IjQyIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxNzUgNDIpIi8+PGVsbGlwc2UgY3g9IjIxNSIgY3k9IjUwIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMTUgNTApIi8+PGVsbGlwc2UgY3g9IjI1MCIgY3k9IjYzIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyNTAgNjMpIi8+PGVsbGlwc2UgY3g9IjE5MCIgY3k9IjcwIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxOTAgNzApIi8+PGVsbGlwc2UgY3g9IjEzMCIgY3k9Ijc4IiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAxMzAgNzgpIi8+PGVsbGlwc2UgY3g9IjIzMCIgY3k9IjgwIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMzAgODApIi8+PGVsbGlwc2UgY3g9IjI3MCIgY3k9IjgzIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNmYmU3YjUiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyNzAgODMpIi8+PHBhdGggZD0iTTgwIDEwOHEyMC0xNCA0MCAwdDQwIDAgNDAgMCA0MCAwIDQwIDAgNDAgMHYxMEg4MFoiIGZpbGw9IiM1ZjllMzUiLz48cmVjdCB4PSI5MCIgeT0iMTE1IiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjE0IiByeD0iNyIgZmlsbD0iI2Q4NDAyYyIvPjxwYXRoIGQ9Ik04OCAxMjdIMzEyTDI5MCAxNDAgMjcyIDEzMCAyMzUgMTUyIDIwNSAxMzBIODhaIiBmaWxsPSIjZjdjMzMxIi8+PHJlY3QgeD0iODYiIHk9IjEzNiIgd2lkdGg9IjIyOCIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjNmIzNTFjIi8+PHBhdGggZD0iTTkyIDE2NEgzMDhWMTcwUTMwOCAxOTIgMjg1IDE5MkgxMTVROTIgMTkyIDkyIDE3MFoiIGZpbGw9IiNkOThhMmIiLz48L3N2Zz4=" alt="ბურგერი" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Burger" data-ru="Бургер">ბურგერი</h3>
+          <p data-en="Beef, cheese, tomato, lettuce" data-ru="Говядина, сыр, помидор, листья салата">საქონლის ხორცი, ყველი, პომიდორი, სალათის ფურცელი</p>
+        </div>
+        <span class="fasi">30 ₾</span>
       </div>
-      <span class="fasi">30 ₾</span>
-    </div>
-  </div>
+    </article>
 
-</section>
+  </section>
 
-<section id="pica">
-  <h2>პიცა</h2>
+  <section id="pica">
+    <h2 data-en="Pizza" data-ru="Пицца">პიცა</h2>
 
-  <div class="foto-barati">
-    <!-- ნამდვილი ფოტოსთვის: ჩადე pizza.jpg ამ ფაილის გვერდით -->
-    <img src="pizza.jpg" alt="პიცა"
-         onerror="this.onerror=null;this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2YzZTNjOCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjExMCIgcj0iMTAwIiBmaWxsPSIjZDk5YTQ1Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTEwIiByPSI4NyIgZmlsbD0iI2M2M2QyNiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjExMCIgcj0iODAiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIxNjUiIGN5PSI3MCIgcj0iMTciIGZpbGw9IiNiNTJmMjIiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI2NiIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjE3MSIgY3k9Ijc1IiByPSIzIiBmaWxsPSIjOGMyMTE4Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iNzUiIHI9IjE3IiBmaWxsPSIjYjUyZjIyIi8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNzEiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIyNDEiIGN5PSI4MCIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjExMiIgcj0iMTciIGZpbGw9IiNiNTJmMjIiLz48Y2lyY2xlIGN4PSIxOTUiIGN5PSIxMDgiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSIxMTciIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMzUiIHI9IjE3IiBmaWxsPSIjYjUyZjIyIi8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTMxIiByPSIzIiBmaWxsPSIjOGMyMTE4Ii8+PGNpcmNsZSBjeD0iMTU2IiBjeT0iMTQwIiByPSIzIiBmaWxsPSIjOGMyMTE4Ii8+PGNpcmNsZSBjeD0iMjQ4IiBjeT0iMTM4IiByPSIxNyIgZmlsbD0iI2I1MmYyMiIvPjxjaXJjbGUgY3g9IjI0MyIgY3k9IjEzNCIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjI1NCIgY3k9IjE0MyIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjE5OCIgY3k9IjE2NSIgcj0iMTciIGZpbGw9IiNiNTJmMjIiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSIxNjEiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIyMDQiIGN5PSIxNzAiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iNjAiIHJ4PSIxMyIgcnk9IjYiIGZpbGw9IiMzZjdkMmMiIHRyYW5zZm9ybT0icm90YXRlKDMwIDIwMCA2MCkiLz48ZWxsaXBzZSBjeD0iMTQ1IiBjeT0iMTAyIiByeD0iMTMiIHJ5PSI2IiBmaWxsPSIjM2Y3ZDJjIiB0cmFuc2Zvcm09InJvdGF0ZSgtNDAgMTQ1IDEwMikiLz48ZWxsaXBzZSBjeD0iMjU4IiBjeT0iMTAyIiByeD0iMTMiIHJ5PSI2IiBmaWxsPSIjM2Y3ZDJjIiB0cmFuc2Zvcm09InJvdGF0ZSg1MCAyNTggMTAyKSIvPjxlbGxpcHNlIGN4PSIyMTUiIGN5PSIxNDIiIHJ4PSIxMyIgcnk9IjYiIGZpbGw9IiMzZjdkMmMiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMTUgMTQyKSIvPjxlbGxpcHNlIGN4PSIxODAiIGN5PSIxNDAiIHJ4PSIxMyIgcnk9IjYiIGZpbGw9IiMzZjdkMmMiIHRyYW5zZm9ybT0icm90YXRlKDcwIDE4MCAxNDApIi8+PGxpbmUgeDE9IjExMyIgeTE9IjExMCIgeDI9IjI4NyIgeTI9IjExMCIgc3Ryb2tlPSIjYTg3MDJmIiBzdHJva2Utd2lkdGg9IjEuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMjAwIDExMCkiLz48bGluZSB4MT0iMTEzIiB5MT0iMTEwIiB4Mj0iMjg3IiB5Mj0iMTEwIiBzdHJva2U9IiNhODcwMmYiIHN0cm9rZS13aWR0aD0iMS41IiB0cmFuc2Zvcm09InJvdGF0ZSg2NyAyMDAgMTEwKSIvPjxsaW5lIHgxPSIxMTMiIHkxPSIxMTAiIHgyPSIyODciIHkyPSIxMTAiIHN0cm9rZT0iI2E4NzAyZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHRyYW5zZm9ybT0icm90YXRlKDExMiAyMDAgMTEwKSIvPjxsaW5lIHgxPSIxMTMiIHkxPSIxMTAiIHgyPSIyODciIHkyPSIxMTAiIHN0cm9rZT0iI2E4NzAyZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHRyYW5zZm9ybT0icm90YXRlKDE1NyAyMDAgMTEwKSIvPjwvc3ZnPg=='">
-    <div class="kerdzi">
-      <div>
-        <h3>პიცა</h3>
-        <p>ტომატის სოუსი, ყველი, პეპერონი, რეჰანი</p>
+    <article class="foto-barati">
+      <!-- Pizza: საკუთარი ფოტოსთვის src-ში ჩაწერე pizza.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/10875202/pexels-photo-10875202.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjIwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2YzZTNjOCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjExMCIgcj0iMTAwIiBmaWxsPSIjZDk5YTQ1Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTEwIiByPSI4NyIgZmlsbD0iI2M2M2QyNiIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjExMCIgcj0iODAiIGZpbGw9IiNmNGM5NWQiLz48Y2lyY2xlIGN4PSIxNjUiIGN5PSI3MCIgcj0iMTciIGZpbGw9IiNiNTJmMjIiLz48Y2lyY2xlIGN4PSIxNjAiIGN5PSI2NiIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjE3MSIgY3k9Ijc1IiByPSIzIiBmaWxsPSIjOGMyMTE4Ii8+PGNpcmNsZSBjeD0iMjM1IiBjeT0iNzUiIHI9IjE3IiBmaWxsPSIjYjUyZjIyIi8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNzEiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIyNDEiIGN5PSI4MCIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjExMiIgcj0iMTciIGZpbGw9IiNiNTJmMjIiLz48Y2lyY2xlIGN4PSIxOTUiIGN5PSIxMDgiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSIxMTciIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIxNTAiIGN5PSIxMzUiIHI9IjE3IiBmaWxsPSIjYjUyZjIyIi8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTMxIiByPSIzIiBmaWxsPSIjOGMyMTE4Ii8+PGNpcmNsZSBjeD0iMTU2IiBjeT0iMTQwIiByPSIzIiBmaWxsPSIjOGMyMTE4Ii8+PGNpcmNsZSBjeD0iMjQ4IiBjeT0iMTM4IiByPSIxNyIgZmlsbD0iI2I1MmYyMiIvPjxjaXJjbGUgY3g9IjI0MyIgY3k9IjEzNCIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjI1NCIgY3k9IjE0MyIgcj0iMyIgZmlsbD0iIzhjMjExOCIvPjxjaXJjbGUgY3g9IjE5OCIgY3k9IjE2NSIgcj0iMTciIGZpbGw9IiNiNTJmMjIiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSIxNjEiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48Y2lyY2xlIGN4PSIyMDQiIGN5PSIxNzAiIHI9IjMiIGZpbGw9IiM4YzIxMTgiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iNjAiIHJ4PSIxMyIgcnk9IjYiIGZpbGw9IiMzZjdkMmMiIHRyYW5zZm9ybT0icm90YXRlKDMwIDIwMCA2MCkiLz48ZWxsaXBzZSBjeD0iMTQ1IiBjeT0iMTAyIiByeD0iMTMiIHJ5PSI2IiBmaWxsPSIjM2Y3ZDJjIiB0cmFuc2Zvcm09InJvdGF0ZSgtNDAgMTQ1IDEwMikiLz48ZWxsaXBzZSBjeD0iMjU4IiBjeT0iMTAyIiByeD0iMTMiIHJ5PSI2IiBmaWxsPSIjM2Y3ZDJjIiB0cmFuc2Zvcm09InJvdGF0ZSg1MCAyNTggMTAyKSIvPjxlbGxpcHNlIGN4PSIyMTUiIGN5PSIxNDIiIHJ4PSIxMyIgcnk9IjYiIGZpbGw9IiMzZjdkMmMiIHRyYW5zZm9ybT0icm90YXRlKC0yMCAyMTUgMTQyKSIvPjxlbGxpcHNlIGN4PSIxODAiIGN5PSIxNDAiIHJ4PSIxMyIgcnk9IjYiIGZpbGw9IiMzZjdkMmMiIHRyYW5zZm9ybT0icm90YXRlKDcwIDE4MCAxNDApIi8+PGxpbmUgeDE9IjExMyIgeTE9IjExMCIgeDI9IjI4NyIgeTI9IjExMCIgc3Ryb2tlPSIjYTg3MDJmIiBzdHJva2Utd2lkdGg9IjEuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMjAwIDExMCkiLz48bGluZSB4MT0iMTEzIiB5MT0iMTEwIiB4Mj0iMjg3IiB5Mj0iMTEwIiBzdHJva2U9IiNhODcwMmYiIHN0cm9rZS13aWR0aD0iMS41IiB0cmFuc2Zvcm09InJvdGF0ZSg2NyAyMDAgMTEwKSIvPjxsaW5lIHgxPSIxMTMiIHkxPSIxMTAiIHgyPSIyODciIHkyPSIxMTAiIHN0cm9rZT0iI2E4NzAyZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHRyYW5zZm9ybT0icm90YXRlKDExMiAyMDAgMTEwKSIvPjxsaW5lIHgxPSIxMTMiIHkxPSIxMTAiIHgyPSIyODciIHkyPSIxMTAiIHN0cm9rZT0iI2E4NzAyZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHRyYW5zZm9ybT0icm90YXRlKDE1NyAyMDAgMTEwKSIvPjwvc3ZnPg==" alt="პიცა" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Pizza" data-ru="Пицца">პიცა</h3>
+          <p data-en="Tomato sauce, cheese, pepperoni, basil" data-ru="Томатный соус, сыр, пепперони, базилик">ტომატის სოუსი, ყველი, პეპერონი, რეჰანი</p>
+        </div>
+        <span class="fasi">30 ₾</span>
       </div>
-      <span class="fasi">30 ₾</span>
-    </div>
-  </div>
+    </article>
 
-</section>
+  </section>
 
-<section id="qartuli">
-  <h2>ქართული</h2>
+  <section id="qartuli">
+    <h2 data-en="Georgian" data-ru="Грузинское">ქართული</h2>
 
-  <div class="kerdzi">
-    <div>
-      <h3>აჭარული ხაჭაპური</h3>
-      <p>ყველი, კვერცხი, კარაქი</p>
-    </div>
-    <span class="fasi">14 ₾</span>
-  </div>
+    <article class="foto-barati">
+      <!-- Adjarian Khachapuri: საკუთარი ფოტოსთვის src-ში ჩაწერე khachapuri.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/18330964/pexels-photo-18330964.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="" alt="აჭარული ხაჭაპური" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Adjarian Khachapuri" data-ru="Хачапури по-аджарски">აჭარული ხაჭაპური</h3>
+          <p data-en="Cheese, egg, butter" data-ru="Сыр, яйцо, сливочное масло">ყველი, კვერცხი, კარაქი</p>
+        </div>
+        <span class="fasi">14 ₾</span>
+      </div>
+    </article>
 
-  <div class="kerdzi">
-    <div>
-      <h3>ხინკალი (5 ცალი)</h3>
-      <p>საქონლისა და ღორის ხორცით</p>
-    </div>
-    <span class="fasi">8 ₾</span>
-  </div>
+    <article class="foto-barati">
+      <!-- Khinkali (5 pcs): საკუთარი ფოტოსთვის src-ში ჩაწერე khinkali.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/15573643/pexels-photo-15573643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="" alt="ხინკალი (5 ცალი)" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Khinkali (5 pcs)" data-ru="Хинкали (5 шт.)">ხინკალი (5 ცალი)</h3>
+          <p data-en="Beef and pork dumplings" data-ru="С говядиной и свининой">საქონლისა და ღორის ხორცით</p>
+        </div>
+        <span class="fasi">8 ₾</span>
+      </div>
+    </article>
 
-  <div class="kerdzi">
-    <div>
-      <h3>ქართული სალათი</h3>
-      <p>პომიდორი, კიტრი, ნიგოზი</p>
-    </div>
-    <span class="fasi">10 ₾</span>
-  </div>
+    <article class="foto-barati">
+      <!-- Georgian Salad: საკუთარი ფოტოსთვის src-ში ჩაწერე salati.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/7702062/pexels-photo-7702062.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="" alt="ქართული სალათი" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Georgian Salad" data-ru="Салат по-грузински">ქართული სალათი</h3>
+          <p data-en="Tomato, cucumber, walnuts" data-ru="Помидоры, огурцы, грецкий орех">პომიდორი, კიტრი, ნიგოზი</p>
+        </div>
+        <span class="fasi">10 ₾</span>
+      </div>
+    </article>
 
-</section>
+  </section>
 
-<section id="sasmeli">
-  <h2>სასმელები</h2>
+  <section id="sasmeli">
+    <h2 data-en="Drinks" data-ru="Напитки">სასმელები</h2>
 
-  <div class="kerdzi">
-    <div>
-      <h3>ლიმონათი</h3>
-      <p>0.5 ლ</p>
-    </div>
-    <span class="fasi">4 ₾</span>
-  </div>
+    <article class="foto-barati">
+      <!-- Lemonade: საკუთარი ფოტოსთვის src-ში ჩაწერე limonati.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/5472299/pexels-photo-5472299.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="" alt="ლიმონათი" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Lemonade" data-ru="Лимонад">ლიმონათი</h3>
+          <p data-en="0.5 L" data-ru="0,5 л">0.5 ლ</p>
+        </div>
+        <span class="fasi">4 ₾</span>
+      </div>
+    </article>
 
-  <div class="kerdzi">
-    <div>
-      <h3>ყავა</h3>
-      <p>ამერიკანო</p>
-    </div>
-    <span class="fasi">5 ₾</span>
-  </div>
+    <article class="foto-barati">
+      <!-- Coffee: საკუთარი ფოტოსთვის src-ში ჩაწერე yava.jpg და ატვირთე ეს ფაილი -->
+      <button type="button" class="foto"><img src="https://images.pexels.com/photos/10589829/pexels-photo-10589829.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" data-satadarigo="" alt="ყავა" loading="lazy"></button>
+      <div class="kerdzi">
+        <div>
+          <h3 data-en="Coffee" data-ru="Кофе">ყავა</h3>
+          <p data-en="Americano" data-ru="Американо">ამერიკანო</p>
+        </div>
+        <span class="fasi">5 ₾</span>
+      </div>
+    </article>
 
-</section>
+  </section>
 
-  <footer>სამუშაო საათები: 10:00 – 23:00</footer>
-
+  <footer><p data-en="Opening hours: 10:00 – 23:00" data-ru="Часы работы: 10:00 – 23:00">სამუშაო საათები: 10:00 – 23:00</p>
+    <p class="shenishvna" data-en="Photos are for illustration only" data-ru="Фото носят иллюстративный характер">ფოტოები საილუსტრაციოა</p>
+    <p class="shenishvna"><a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>: Adrian Dorobantu, Valeria Boltneva, Nadin Sh, JESSIKA Da, Ryutaro Tsukata, Tom Winchester</p>
+  </footer>
 </main>
+
+<dialog id="didi"><img alt=""></dialog>
+
+<a class="zemot" href="#top" aria-label="↑">↑</a>
+
+<script>
+  // ფოტოს გადიდება და სათადარიგო სურათი
+  var didi = document.getElementById('didi');
+  document.querySelectorAll('.foto').forEach(function (b) {
+    var img = b.querySelector('img');
+    function ver() {
+      if (img.dataset.satadarigo) { img.src = img.dataset.satadarigo; img.dataset.satadarigo = ''; }
+      else b.hidden = true;
+    }
+    img.addEventListener('error', ver);
+    if (img.complete && img.naturalWidth === 0 && img.loading !== 'lazy') ver();
+    b.addEventListener('click', function () {
+      if (!didi.showModal) return;
+      didi.querySelector('img').src = img.src;
+      didi.querySelector('img').alt = img.alt;
+      didi.showModal();
+    });
+  });
+  didi.addEventListener('click', function () { didi.close(); });
+
+  // ენის გადართვა
+  var teqstebi = document.querySelectorAll('[data-en]');
+  teqstebi.forEach(function (el) { el.dataset.ka = el.textContent; });
+  function ena(l) {
+    if (['ka', 'en', 'ru'].indexOf(l) < 0) l = 'ka';
+    teqstebi.forEach(function (el) { el.textContent = el.dataset[l]; });
+    document.documentElement.lang = l;
+    document.title = document.querySelector('h1').textContent + ' — ' + {ka: 'მენიუ', en: 'Menu', ru: 'Меню'}[l];
+    document.querySelectorAll('.foto-barati').forEach(function (b) {
+      b.querySelector('img').alt = b.querySelector('h3').textContent;
+    });
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === l);
+    });
+    try { localStorage.setItem('ena', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { ena(b.dataset.lang); monishvna(); });
+  });
+  var shenaxuli = 'ka';
+  try { shenaxuli = localStorage.getItem('ena') || 'ka'; } catch (e) {}
+
+  // აქტიური განყოფილების მონიშვნა
+  var seqciebi = document.querySelectorAll('section');
+  var bmulebi = document.querySelectorAll('nav a');
+  function monishvna() {
+    var n = 0;
+    seqciebi.forEach(function (s, i) { if (s.getBoundingClientRect().top <= 120) n = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) n = seqciebi.length - 1;
+    bmulebi.forEach(function (a, i) { a.classList.toggle('aqtiuri', i === n); });
+    document.querySelector('.zemot').classList.toggle('chans', window.scrollY > 400);
+  }
+  window.addEventListener('scroll', monishvna, { passive: true });
+  ena(shenaxuli);
+  monishvna();
+</script>
 </body>
 </html>
